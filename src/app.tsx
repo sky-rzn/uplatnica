@@ -70,23 +70,6 @@ function BackupReminder() {
   );
 }
 
-function pageTitle(route: Route): string {
-  switch (route.name) {
-    case 'timeline':
-      return t.overview.title;
-    case 'bill':
-      return route.id === null ? t.common.newBill : t.app.nav.bills;
-    case 'scan':
-      return t.common.scanning;
-    case 'sync':
-      return t.sync.title;
-    case 'print':
-      return route.items.length === 1 ? t.print.one : t.print.many;
-    default:
-      return t.app.nav[route.name];
-  }
-}
-
 function Shell() {
   const route = useRoute();
   const main = useRef<HTMLElement>(null);
@@ -101,7 +84,6 @@ function Shell() {
           : route.name;
 
   useEffect(() => {
-    document.title = `${pageTitle(route)} - ${t.app.brand}`;
     const at = href(route);
     if (at === shown.current) return;
     shown.current = at;

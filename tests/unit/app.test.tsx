@@ -15,16 +15,14 @@ describe('App', () => {
     expect(screen.queryByRole('link', { name: 'Novi račun' })).toBeNull();
   });
 
-  it('names the page and moves focus to it on navigation', async () => {
+  it('moves focus to the page on navigation', async () => {
     renderApp(makeRepo());
     await screen.findByText('Pre prvog računa potrebni su:');
-    expect(document.title).toBe('Pregled - Uplatnica');
     expect(document.activeElement).not.toBe(screen.getByRole('main'));
 
     location.hash = '#/profiles';
     await waitFor(() => {
-      expect(document.title).toBe('Platioci - Uplatnica');
+      expect(document.activeElement).toBe(screen.getByRole('main'));
     });
-    expect(document.activeElement).toBe(screen.getByRole('main'));
   });
 });
